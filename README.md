@@ -248,6 +248,43 @@ if (AppLog.minLevel == LogLevel.debug) {
 }
 ```
 
+## CI/CD
+
+This package uses GitHub Actions for continuous integration:
+
+- **Tests**: Automatically run on every push and pull request
+- **Code Quality**: Formatting and analysis checks
+- **Multi-platform**: Tests run on Ubuntu, macOS, and Windows
+- **Coverage**: Code coverage reports generated (optional Codecov integration)
+
+Workflows:
+- `.github/workflows/test.yml` - Quick test workflow
+- `.github/workflows/ci.yml` - Full CI pipeline with multi-platform testing
+- `.github/workflows/publish.yml` - Automated publishing to pub.dev
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Development Setup
+
+1. Fork the repository
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/mutlu_log.git`
+3. Create a branch: `git checkout -b feature/your-feature`
+4. Make your changes
+5. Run tests: `flutter test`
+6. Check formatting: `dart format .`
+7. Analyze code: `flutter analyze`
+8. Commit and push: `git push origin feature/your-feature`
+9. Open a Pull Request
+
+### Code Style
+
+- Follow Dart/Flutter style guidelines
+- Run `dart format .` before committing
+- Ensure all tests pass
+- Add tests for new features
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
