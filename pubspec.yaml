@@ -1,0 +1,23 @@
+name: mutlu_log
+description: A comprehensive Flutter logging utility with structured output, levels, tags, and multiple formats (pretty/JSON). Perfect for any Flutter app needing clean, configurable logging.
+version: 1.0.0
+homepage: https://github.com/YOUR_USERNAME/mutlu_log
+repository: https://github.com/YOUR_USERNAME/mutlu_log
+issue_tracker: https://github.com/YOUR_USERNAME/mutlu_log/issues
+publish_to: https://pub.dev
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.5.0+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.0
+

@@ -1,0 +1,14 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_const_literals_to_create_immutables
+    - unnecessary_const
+    - unnecessary_new
+    - avoid_unnecessary_containers
+    - prefer_single_quotes
+    - always_declare_return_types
+    - require_trailing_commas
+
