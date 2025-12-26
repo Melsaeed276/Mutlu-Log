@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -60,12 +61,17 @@ class AppLog {
           : LogFormat.pretty;
     }
 
-    if (tagsStr != null && tagsStr.isNotEmpty) {
-      _allowedTags = tagsStr
-          .split(',')
-          .map((t) => t.trim())
-          .where((t) => t.isNotEmpty)
-          .toSet();
+    if (tagsStr != null) {
+      if (tagsStr.isEmpty) {
+        // Empty string explicitly clears tags
+        _allowedTags = null;
+      } else {
+        _allowedTags = tagsStr
+            .split(',')
+            .map((t) => t.trim())
+            .where((t) => t.isNotEmpty)
+            .toSet();
+      }
     }
 
     _initialized = true;
@@ -257,10 +263,6 @@ class AppLog {
 
     final buffer = StringBuffer('$prefix $message');
 
-    if (data != null && data.isNotEmpty) {
-      buffer.write(' ${_formatData(data)}');
-    }
-
     if (error != null) {
       buffer.write(' | Error: $error');
     }
@@ -276,10 +278,25 @@ class AppLog {
         error: error,
         stackTrace: stackTrace,
       );
+      
+      // Print formatted data on a new line if present
+      if (data != null && data.isNotEmpty) {
+        final formattedData = _formatData(data);
+        // ignore: avoid_print
+        print(formattedData);
+      }
     } else {
       // In release, just print (developer.log may be stripped)
       // ignore: avoid_print
       print(output);
+      
+      // Print formatted data on a new line if present
+      if (data != null && data.isNotEmpty) {
+        final formattedData = _formatData(data);
+        // ignore: avoid_print
+        print(formattedData);
+      }
+      
       if (error != null && stackTrace != null) {
         // ignore: avoid_print
         print('Error: $error');
@@ -329,9 +346,17 @@ class AppLog {
 
   static String _formatData(Map<String, dynamic> data) {
     try {
-      return _encodeJson(data);
+      // Use pretty-printed JSON when in pretty format mode
+      if (_format == LogFormat.pretty) {
+        const encoder = JsonEncoder.withIndent('  ');
+        return encoder.convert(data);
+      } else {
+        // Use compact format for JSON mode
+        return _encodeJson(data);
+      }
     } catch (_) {
-      return data.toString();
+      // Fallback to current encoding method if JSON encoding fails
+      return _encodeJson(data);
     }
   }
 
