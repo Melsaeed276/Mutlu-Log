@@ -7,7 +7,7 @@
 /// - Multiple output formats (pretty/JSON)
 /// - Configuration via dart-define or environment variables
 /// - Filtering by level and tags
-library mutlu_log;
+library;
 
 export 'src/app_log.dart';
 export 'src/log_level.dart';
