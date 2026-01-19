@@ -56,9 +56,8 @@ class AppLog {
     }
 
     if (formatStr != null) {
-      _format = formatStr.toLowerCase() == 'json'
-          ? LogFormat.json
-          : LogFormat.pretty;
+      _format =
+          formatStr.toLowerCase() == 'json' ? LogFormat.json : LogFormat.pretty;
     }
 
     if (tagsStr != null) {
@@ -269,8 +268,9 @@ class AppLog {
 
     final output = buffer.toString();
 
-    // Use developer.log for better IDE integration, but format it nicely
+    // Use both developer.log (for IDE) and print (for terminal visibility)
     if (kDebugMode) {
+      // Log to IDE debug console
       developer.log(
         output,
         name: tag ?? 'App',
@@ -278,25 +278,40 @@ class AppLog {
         error: error,
         stackTrace: stackTrace,
       );
-      
+
+      // Also print to terminal for visibility
+      // ignore: avoid_print
+      print(output);
+
       // Print formatted data on a new line if present
       if (data != null && data.isNotEmpty) {
         final formattedData = _formatData(data);
+        // Add tag prefix to data output for clarity
+        final tagPrefix = tag != null ? '[$tag] ' : '';
         // ignore: avoid_print
-        print(formattedData);
+        print('$tagPrefix$formattedData');
+      }
+
+      if (error != null && stackTrace != null) {
+        // ignore: avoid_print
+        print('Error: $error');
+        // ignore: avoid_print
+        print(stackTrace);
       }
     } else {
       // In release, just print (developer.log may be stripped)
       // ignore: avoid_print
       print(output);
-      
+
       // Print formatted data on a new line if present
       if (data != null && data.isNotEmpty) {
         final formattedData = _formatData(data);
+        // Add tag prefix to data output for clarity
+        final tagPrefix = tag != null ? '[$tag] ' : '';
         // ignore: avoid_print
-        print(formattedData);
+        print('$tagPrefix$formattedData');
       }
-      
+
       if (error != null && stackTrace != null) {
         // ignore: avoid_print
         print('Error: $error');
@@ -396,4 +411,3 @@ class AppLog {
     }
   }
 }
-
